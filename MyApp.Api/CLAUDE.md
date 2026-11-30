@@ -68,4 +68,4 @@ Dependencies go strictly downward: **Api → BLL → DAL → Core**.
 - Admin panel (F5): `api/admin/users` (list/search/filter, block/unblock, `PUT {id}/roles` with the full role list; admins can't block themselves or drop their own Admin role) and `api/admin/dashboard` (`DashboardService`). User roles are read in bulk through `DAL/Repositories/IUserRoleQueries` instead of one `GetRolesAsync` per user. Products, categories, tags, orders, coupons and reviews are managed by their own admin endpoints.
 - Vendor area: `api/vendor/products` (own products incl. inactive, with units sold) and `api/vendor/orders` (orders containing the vendor's products, showing only their items). Vendors don't change order status.
 - Money computed in SQL (`UnitPrice * Quantity`) comes back with 4 decimals; compute line totals in C# or round to 2 before returning them.
-- The project folder is inside OneDrive and is not under git.
+- The project folder is inside OneDrive and is a git repository (public remote). Never commit `appsettings.Development.json` or other secrets.
