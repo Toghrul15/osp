@@ -33,6 +33,7 @@ builder.Services.AddOpenApi(options =>
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseStatusCodePages();
 
 if (app.Environment.IsDevelopment())
 {

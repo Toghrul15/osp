@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Backend for an Online Shopping Platform: catalog, cart, orders with status tracking, addresses, admin panel, search/filtering, reviews, coupons. ASP.NET Core Web API on **.NET 10**, EF Core with **SQL Server** (LocalDB in development), ASP.NET Core Identity with JWT bearer auth.
+Backend for an Online Shopping Platform: catalog, cart, orders with status tracking, addresses, admin panel, search/filtering, reviews, coupons. ASP.NET Core Web API on **.NET 10**, EF Core with **SQL Server** (SQL Server Express `localhost\SQLEXPRESS`, database `MyAppShopDb`, in development; the old LocalDB copy is no longer used), ASP.NET Core Identity with JWT bearer auth.
 
 The solution lives one level up from this folder: `final-project/MyApp.slnx`, with sibling projects `MyApp.Core`, `MyApp.DAL`, `MyApp.BLL` and this `MyApp.Api`. The full roadmap (data model, checkout flow, order status rules, phases 1–6) is in the plan this project was started from; Phase 1 (foundation, database, auth) is done.
 
@@ -18,7 +18,7 @@ Run from this directory (`MyApp.Api`):
 - Apply migrations: `dotnet ef database update --project ../MyApp.DAL --startup-project .`
 - Tests: none yet. Once a test project exists: `dotnet test --filter "FullyQualifiedName~ClassName.MethodName"`
 
-The `dotnet ef` commands need `ASPNETCORE_ENVIRONMENT=Development` (in PowerShell: `$env:ASPNETCORE_ENVIRONMENT='Development'`), because the connection string and JWT secret live only in `appsettings.Development.json`. That file is git-ignored; on a fresh clone, copy `appsettings.Development.example.json` to it and fill in the secret and admin password. The app does **not** apply migrations on startup; run `database update` first or startup seeding fails.
+The `dotnet ef` commands need `ASPNETCORE_ENVIRONMENT=Development` (in PowerShell: `$env:ASPNETCORE_ENVIRONMENT='Development'`), because the connection string and JWT secret live only in `appsettings.Development.json`. That file is git-ignored; on a fresh clone, copy `appsettings.Development.example.json` to it and fill in the secret and admin password. **Gotcha:** this machine also has .NET user secrets (`UserSecretsId` in the csproj) with `Jwt:SecretKey` and `SeedAdmin:Password`, and in Development they **override** `appsettings.Development.json`. Check `dotnet user-secrets list` before assuming which key or password is in use. The app does **not** apply migrations on startup; run `database update` first or startup seeding fails.
 
 `MyApp.Api.http` has ready-made requests (register, login, `/me` using the login token).
 
@@ -42,6 +42,7 @@ Dependencies go strictly downward: **Api → BLL → DAL → Core**.
 - **MyApp.Api**:
   - Thin controllers that call BLL services and never use `AppDbContext` directly.
   - `Middleware/AppExceptionHandler` converts `AppException` into a ProblemDetails response with its status code; anything else becomes a 500.
+  - **Every error response has a ProblemDetails body.** 401/403 are written by the JwtBearer `OnChallenge`/`OnForbidden` events in `Extensions/JwtAuthenticationExtensions.cs`. The 401 detail says why: no token, expired, session ended, or invalid. The 403 detail lists the required and current roles. Other body-less responses (unknown route 404, 405, 415) get one from `app.UseStatusCodePages()`.
   - `Services/CurrentUserService` implements the BLL's `ICurrentUserService` from the JWT claims.
   - `Program.cs` is the composition root and is intentionally kept free of comments.
 
