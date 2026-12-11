@@ -13,7 +13,18 @@ public class CheckoutRequest
     /// <summary>Optional coupon code (not case-sensitive). Check it first with POST /api/coupons/preview.</summary>
     [StringLength(50)]
     public string? CouponCode { get; set; }
+
+    /// <summary>
+    /// How the order is paid. `CashOnDelivery` (default): paid to the courier, Paid when Delivered.
+    /// `Card`: pay right after placing the order through POST /api/orders/{id}/pay (Stripe Checkout).
+    /// </summary>
+    public PaymentMethod PaymentMethod { get; set; } = PaymentMethod.CashOnDelivery;
 }
+
+/// <summary>A Stripe payment page for an order.</summary>
+/// <param name="Url">Send the customer here (Stripe Checkout). Afterwards Stripe sends them back to the shop.</param>
+/// <param name="ExpiresAt">After this time (UTC) the page can't be paid any more.</param>
+public record PaymentSessionDto(string Url, DateTime ExpiresAt);
 
 public class CancelOrderRequest
 {
@@ -62,6 +73,7 @@ public record OrderSummaryDto(
     string OrderNumber,
     OrderStatus Status,
     PaymentStatus PaymentStatus,
+    PaymentMethod PaymentMethod,
     int ItemCount,
     decimal Total,
     DateTime CreatedAt,
@@ -84,13 +96,17 @@ public record ShippingAddressDto(
 
 /// <summary>
 /// A full order. `allowedNextStatuses` lists the statuses an admin can move it to next; `canCancel` is true while
-/// the customer can still cancel it themselves (Pending).
+/// the customer can still cancel it themselves (Pending); `canPay` is true while a card order still waits for
+/// its payment (use POST /api/orders/{id}/pay).
 /// </summary>
 public record OrderDetailsDto(
     int Id,
     string OrderNumber,
     OrderStatus Status,
     PaymentStatus PaymentStatus,
+    PaymentMethod PaymentMethod,
+    DateTime? PaidAt,
+    bool CanPay,
     ShippingAddressDto ShippingAddress,
     IReadOnlyList<OrderItemDto> Items,
     decimal Subtotal,

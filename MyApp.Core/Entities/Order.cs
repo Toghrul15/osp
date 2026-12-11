@@ -11,6 +11,15 @@ public class Order : BaseEntity
 
     public OrderStatus Status { get; set; } = OrderStatus.Pending;
     public PaymentStatus PaymentStatus { get; set; } = PaymentStatus.Pending;
+    public PaymentMethod PaymentMethod { get; set; } = PaymentMethod.CashOnDelivery;
+
+    /// <summary>The latest Stripe Checkout Session created for this order (card payments only).</summary>
+    public string? StripeSessionId { get; set; }
+
+    /// <summary>The Stripe PaymentIntent that paid the order; needed to refund it.</summary>
+    public string? StripePaymentIntentId { get; set; }
+
+    public DateTime? PaidAt { get; set; }
 
     public ShippingAddress ShippingAddress { get; set; } = new();
 
