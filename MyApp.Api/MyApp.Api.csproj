@@ -22,4 +22,8 @@
     <ProjectReference Include="..\MyApp.BLL\MyApp.BLL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="SeedData\**" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

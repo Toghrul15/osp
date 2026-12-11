@@ -4,6 +4,7 @@ using MyApp.Api.OpenApi;
 using MyApp.Api.Middleware;
 using MyApp.Api.Services;
 using MyApp.BLL;
+using MyApp.BLL.Seed;
 using MyApp.BLL.Services;
 using MyApp.DAL.Seed;
 
@@ -67,5 +68,8 @@ app.UseAuthorization();
 app.MapControllers();
 
 await DbSeeder.SeedAsync(app.Services, app.Configuration["SeedAdmin:Email"], app.Configuration["SeedAdmin:Password"]);
+
+if (app.Configuration.GetValue<bool>("DemoData:Enabled"))
+    await DemoCatalogSeeder.SeedAsync(app.Services, Path.Combine(app.Environment.ContentRootPath, "SeedData"));
 
 app.Run();

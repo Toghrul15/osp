@@ -48,6 +48,11 @@ Dependencies go one way: Api → BLL → DAL → Core.
    dotnet run --launch-profile http
    ```
    On first start it creates the roles and the admin account (`admin@myapp.local`).
+   With the `http`/`https` launch profiles it also adds a **sample catalog** (5 categories with subcategories,
+   6 tags and 30 products with pictures, owned by `vendor@myapp.local`) from `MyApp.Api/SeedData`.
+   It only adds what is missing, so it is safe on every start; turn it off with `DemoData:Enabled = false`
+   (it is off by default outside those profiles). After editing `SeedData/demo-catalog.json`, regenerate the
+   pictures with `SeedData/make-product-images.ps1`.
 
 4. **Try it** in Swagger UI at http://localhost:5127/swagger. Log in with `POST /api/auth/login`, click **Authorize**, and paste the `accessToken`.
 

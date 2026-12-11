@@ -34,7 +34,7 @@ Dependencies go strictly downward: **Api → BLL → DAL → Core**.
   - A global convention makes every `decimal` `decimal(18,2)`.
   - Generic `IRepository<T>` (exposes `Query()`, no tracking by default).
   - `AddDal()` registers the DbContext and Identity (`AddIdentityCore`, no cookies).
-  - `Seed/DbSeeder` creates the roles plus the admin account from `SeedAdmin:*` config.
+  - `Seed/DbSeeder` creates the roles plus the admin account from `SeedAdmin:*` config. `BLL/Seed/DemoCatalogSeeder` (run from `Program.cs` when `DemoData:Enabled`; false in `appsettings.json`, true via `DemoData__Enabled` in both launch profiles) adds the sample catalog from `MyApp.Api/SeedData/demo-catalog.json`: categories and tags matched by slug, products matched by name (deleted ones included, so they aren't brought back), owned by the vendor in the file, with pictures `SeedData/products/{product-slug}.png` copied through `IFileStorage`. It only adds, never changes or removes.
 - **MyApp.BLL**:
   - DTOs, services (interface and implementation in the same file), `JwtOptions`, `AppClaimTypes`.
   - Exceptions in `Exceptions/AppException.cs` (`BadRequest`/`Unauthorized`/`Forbidden`/`NotFound`/`Conflict`). Services throw these to signal errors.
