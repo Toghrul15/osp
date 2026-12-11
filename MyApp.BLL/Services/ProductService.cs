@@ -4,6 +4,7 @@ using MyApp.BLL.DTOs.Catalog;
 using MyApp.BLL.Exceptions;
 using MyApp.Core.Constants;
 using MyApp.Core.Entities;
+using MyApp.Core.Enums;
 using MyApp.DAL.Repositories;
 
 namespace MyApp.BLL.Services;
@@ -11,6 +12,10 @@ namespace MyApp.BLL.Services;
 public interface IProductService
 {
     Task<PagedResult<ProductListItemDto>> GetPagedAsync(ProductQuery query, CancellationToken cancellationToken = default);
+
+    /// <summary>All products for admins, hidden ones included (deleted ones never), newest first.</summary>
+    Task<PagedResult<AdminProductDto>> GetAdminPagedAsync(AdminProductQuery query, CancellationToken cancellationToken = default);
+
     Task<ProductDetailsDto> GetByIdAsync(int id, CancellationToken cancellationToken = default);
     Task<ProductDetailsDto> CreateAsync(ProductRequest request, CancellationToken cancellationToken = default);
     Task<ProductDetailsDto> UpdateAsync(int id, ProductRequest request, CancellationToken cancellationToken = default);
@@ -33,6 +38,55 @@ public class ProductService(
     public const int MaxImagesPerProduct = 10;
     private const string ImageFolder = "products";
     private static readonly string[] AllowedImageExtensions = [".jpg", ".jpeg", ".png", ".webp"];
+
+    public async Task<PagedResult<AdminProductDto>> GetAdminPagedAsync(AdminProductQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var pageSize = Math.Clamp(query.PageSize, 1, ProductQuery.MaxPageSize);
+        var page = Math.Max(query.Page, 1);
+
+        var source = products.Query().Where(p => !p.IsDeleted);
+
+        if (!string.IsNullOrWhiteSpace(query.Search))
+        {
+            var search = query.Search.Trim();
+            source = source.Where(p => p.Name.Contains(search));
+        }
+
+        if (query.IsActive is not null)
+            source = source.Where(p => p.IsActive == query.IsActive);
+
+        if (query.CategoryId is not null)
+        {
+            var categoryIds = await GetCategoryWithDescendantsAsync(query.CategoryId.Value, cancellationToken);
+            source = source.Where(p => categoryIds.Contains(p.CategoryId));
+        }
+
+        var totalCount = await source.CountAsync(cancellationToken);
+
+        var items = await source
+            .OrderByDescending(p => p.CreatedAt)
+            .ThenByDescending(p => p.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(p => new AdminProductDto(
+                p.Id,
+                p.Name,
+                p.Price,
+                p.StockQuantity,
+                p.IsActive,
+                p.Images.OrderByDescending(i => i.IsMain).ThenBy(i => i.SortOrder).Select(i => i.Url).FirstOrDefault(),
+                p.CategoryId,
+                p.Category.Name,
+                p.Vendor.FullName,
+                p.AverageRating,
+                p.ReviewCount,
+                p.OrderItems.Where(i => i.Order.Status != OrderStatus.Cancelled).Sum(i => (int?)i.Quantity) ?? 0,
+                p.CreatedAt))
+            .ToListAsync(cancellationToken);
+
+        return new PagedResult<AdminProductDto>(items, page, pageSize, totalCount);
+    }
 
     public async Task<PagedResult<ProductListItemDto>> GetPagedAsync(ProductQuery query, CancellationToken cancellationToken = default)
     {

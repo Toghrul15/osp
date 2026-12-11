@@ -14,6 +14,46 @@ public record ProductListItemDto(
     decimal AverageRating,
     int ReviewCount);
 
+/// <summary>
+/// A product in the admin list: includes hidden (inactive) products, the vendor and units sold
+/// (`unitsSold` = units in orders that weren't cancelled).
+/// </summary>
+public record AdminProductDto(
+    int Id,
+    string Name,
+    decimal Price,
+    int StockQuantity,
+    bool IsActive,
+    string? MainImageUrl,
+    int CategoryId,
+    string CategoryName,
+    string VendorName,
+    decimal AverageRating,
+    int ReviewCount,
+    int UnitsSold,
+    DateTime CreatedAt);
+
+public class AdminProductQuery
+{
+    /// <summary>Page number, starting at 1.</summary>
+    [Range(1, int.MaxValue)]
+    public int Page { get; set; } = 1;
+
+    /// <summary>Products per page (1-100).</summary>
+    [Range(1, ProductQuery.MaxPageSize)]
+    public int PageSize { get; set; } = 20;
+
+    /// <summary>Text to find in the product name.</summary>
+    [StringLength(100)]
+    public string? Search { get; set; }
+
+    /// <summary>true = only active, false = only hidden. Leave empty for both.</summary>
+    public bool? IsActive { get; set; }
+
+    /// <summary>Only products in this category or any of its subcategories.</summary>
+    public int? CategoryId { get; set; }
+}
+
 public record ProductImageDto(int Id, string Url, bool IsMain, int SortOrder);
 
 public record ProductCategoryDto(int Id, string Name, string Slug);

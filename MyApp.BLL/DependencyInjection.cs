@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddDal(connectionString);
 
         services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
+        services.Configure<StripeOptions>(configuration.GetSection(StripeOptions.SectionName));
 
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IAuthService, AuthService>();
@@ -25,7 +26,9 @@ public static class DependencyInjection
         services.AddScoped<ICartService, CartService>();
         services.AddScoped<IAddressService, AddressService>();
         services.AddScoped<ICouponService, CouponService>();
+        services.AddScoped<IStripeGateway, StripeGateway>();
         services.AddScoped<IOrderService, OrderService>();
+        services.AddScoped<IPaymentService, PaymentService>();
         services.AddScoped<IReviewService, ReviewService>();
         services.AddScoped<IAdminUserService, AdminUserService>();
         services.AddScoped<IDashboardService, DashboardService>();
