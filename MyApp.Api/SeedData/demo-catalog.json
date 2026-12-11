@@ -1,0 +1,294 @@
+{
+  "vendor": {
+    "email": "vendor@myapp.local",
+    "fullName": "Demo Vendor"
+  },
+  "categories": [
+    {
+      "name": "Electronics",
+      "description": "Phones, laptops and gadgets",
+      "children": [
+        { "name": "Phones", "description": "Smartphones" },
+        { "name": "Laptops", "description": "Ultrabooks and performance laptops" },
+        { "name": "Audio", "description": "Headphones, earbuds and speakers" },
+        { "name": "Smart Home", "description": "Connected lights and speakers" }
+      ]
+    },
+    {
+      "name": "Home & Kitchen",
+      "description": "Everything for cooking and a cosy home",
+      "children": [
+        { "name": "Kitchen", "description": "Cookware and coffee" },
+        { "name": "Home Decor", "description": "Pillows, baskets and candles" }
+      ]
+    },
+    {
+      "name": "Fashion",
+      "description": "Clothing and accessories",
+      "children": [
+        { "name": "Men", "description": "Shirts, trousers and more" },
+        { "name": "Women", "description": "Dresses, knitwear and more" },
+        { "name": "Bags & Accessories", "description": "Bags, wallets and small leather goods" }
+      ]
+    },
+    {
+      "name": "Sports & Outdoors",
+      "description": "Gear for training and adventures",
+      "children": [
+        { "name": "Fitness", "description": "Home workout equipment" },
+        { "name": "Outdoor", "description": "Hiking and camping" }
+      ]
+    },
+    {
+      "name": "Books",
+      "description": "Stories and guides",
+      "children": [
+        { "name": "Fiction", "description": "Novels" },
+        { "name": "Non-Fiction", "description": "Guides and ideas" }
+      ]
+    }
+  ],
+  "tags": ["New Arrival", "Bestseller", "Sale", "Eco-Friendly", "Gift Idea", "Limited Edition"],
+  "products": [
+    {
+      "name": "Nova X1 Smartphone",
+      "category": "Phones",
+      "price": 699.00,
+      "stock": 40,
+      "tags": ["New Arrival", "Bestseller"],
+      "description": "6.5\" OLED display, 128 GB storage and a triple camera that handles low light well.\nAll-day battery with fast charging."
+    },
+    {
+      "name": "Nova Lite 5G",
+      "category": "Phones",
+      "price": 349.00,
+      "stock": 55,
+      "tags": ["Sale"],
+      "description": "Everything you need in a phone at a friendly price: 5G, 6.4\" display and a 2-day battery."
+    },
+    {
+      "name": "Aero 14 Ultrabook",
+      "category": "Laptops",
+      "price": 1199.00,
+      "stock": 18,
+      "tags": ["Bestseller"],
+      "description": "A 1.2 kg aluminium laptop with a 14\" 2.8K screen, 16 GB RAM and 512 GB SSD.\nUp to 15 hours on a charge."
+    },
+    {
+      "name": "Vertex 16 Pro Laptop",
+      "category": "Laptops",
+      "price": 1899.00,
+      "stock": 4,
+      "tags": ["Limited Edition"],
+      "description": "Performance laptop for creators: 16\" 165 Hz display, 32 GB RAM, 1 TB SSD and a dedicated graphics card."
+    },
+    {
+      "name": "Pulse Wireless Earbuds",
+      "category": "Audio",
+      "price": 129.00,
+      "stock": 80,
+      "tags": ["Bestseller", "Gift Idea"],
+      "description": "Active noise cancelling earbuds with 8 hours of playback, a wireless charging case and IPX4 splash resistance."
+    },
+    {
+      "name": "Studio Over-Ear Headphones",
+      "category": "Audio",
+      "price": 249.00,
+      "stock": 25,
+      "tags": ["New Arrival"],
+      "description": "Soft memory-foam cushions, rich balanced sound and 30 hours of battery.\nFolds flat into the included case."
+    },
+    {
+      "name": "Boom Mini Bluetooth Speaker",
+      "category": "Audio",
+      "price": 59.00,
+      "stock": 0,
+      "tags": ["Gift Idea"],
+      "description": "Pocket-sized waterproof speaker with surprisingly big sound and 12 hours of playtime."
+    },
+    {
+      "name": "Glow Smart Bulb (2-Pack)",
+      "category": "Smart Home",
+      "price": 29.00,
+      "stock": 120,
+      "tags": ["Eco-Friendly"],
+      "description": "Dimmable colour LED bulbs you control from your phone or voice assistant. Uses 85% less energy."
+    },
+    {
+      "name": "Halo Smart Speaker",
+      "category": "Smart Home",
+      "price": 99.00,
+      "stock": 33,
+      "tags": ["New Arrival"],
+      "description": "Room-filling sound with a built-in voice assistant to play music, set timers and control your smart home."
+    },
+    {
+      "name": "Ceramic Pour-Over Coffee Set",
+      "category": "Kitchen",
+      "price": 45.00,
+      "stock": 30,
+      "tags": ["Gift Idea"],
+      "description": "Hand-glazed ceramic dripper, 600 ml glass server and 2 matching cups for slow, flavourful coffee."
+    },
+    {
+      "name": "Cast Iron Skillet 10\"",
+      "category": "Kitchen",
+      "price": 39.00,
+      "stock": 45,
+      "tags": ["Bestseller"],
+      "description": "Pre-seasoned cast iron that goes from stove to oven to table. Gets better with every use."
+    },
+    {
+      "name": "Bamboo Cutting Board Set",
+      "category": "Kitchen",
+      "price": 32.00,
+      "stock": 3,
+      "tags": ["Eco-Friendly"],
+      "description": "Three sustainably grown bamboo boards in different sizes, with juice grooves and easy-grip handles."
+    },
+    {
+      "name": "Linen Throw Pillow",
+      "category": "Home Decor",
+      "price": 34.00,
+      "stock": 60,
+      "tags": ["New Arrival"],
+      "description": "Stonewashed linen cover with a soft feather-down insert. 50 × 50 cm."
+    },
+    {
+      "name": "Woven Storage Basket",
+      "category": "Home Decor",
+      "price": 52.00,
+      "stock": 22,
+      "tags": ["Eco-Friendly"],
+      "description": "Hand-woven seagrass basket with leather handles, perfect for blankets, toys or laundry."
+    },
+    {
+      "name": "Scented Soy Candle",
+      "category": "Home Decor",
+      "price": 26.00,
+      "stock": 75,
+      "tags": ["Gift Idea", "Eco-Friendly"],
+      "description": "Natural soy wax with notes of cedar and fig. Burns cleanly for about 45 hours."
+    },
+    {
+      "name": "Classic Oxford Shirt",
+      "category": "Men",
+      "price": 59.00,
+      "stock": 50,
+      "tags": ["Bestseller"],
+      "description": "Crisp 100% cotton Oxford shirt with a button-down collar. Regular fit."
+    },
+    {
+      "name": "Slim Chino Trousers",
+      "category": "Men",
+      "price": 69.00,
+      "stock": 38,
+      "tags": [],
+      "description": "Stretch-cotton chinos with a slim, tapered leg. Comfortable from the office to the weekend."
+    },
+    {
+      "name": "Merino Wool Sweater",
+      "category": "Women",
+      "price": 89.00,
+      "stock": 27,
+      "tags": ["New Arrival"],
+      "description": "Lightweight extra-fine merino that is warm, breathable and soft enough to wear on bare skin."
+    },
+    {
+      "name": "Wrap Midi Dress",
+      "category": "Women",
+      "price": 79.00,
+      "stock": 5,
+      "tags": ["Limited Edition"],
+      "description": "Flowing wrap dress in a soft printed viscose with a self-tie waist."
+    },
+    {
+      "name": "Canvas Tote Bag",
+      "category": "Bags & Accessories",
+      "price": 29.00,
+      "stock": 90,
+      "tags": ["Eco-Friendly", "Gift Idea"],
+      "description": "Heavy organic-cotton canvas tote with an inside pocket. Holds a full grocery run."
+    },
+    {
+      "name": "Leather Card Holder",
+      "category": "Bags & Accessories",
+      "price": 39.00,
+      "stock": 44,
+      "tags": ["Sale", "Gift Idea"],
+      "description": "Slim full-grain leather card holder with four card slots and a centre pocket for notes."
+    },
+    {
+      "name": "Cork Yoga Mat",
+      "category": "Fitness",
+      "price": 69.00,
+      "stock": 28,
+      "tags": ["Eco-Friendly"],
+      "description": "Natural cork surface that gets grippier as you sweat, on a cushioning rubber base. 183 × 61 cm."
+    },
+    {
+      "name": "Adjustable Dumbbell Pair",
+      "category": "Fitness",
+      "price": 149.00,
+      "stock": 12,
+      "tags": ["Bestseller"],
+      "description": "Two dumbbells that adjust from 2 to 20 kg in seconds. Replaces a whole rack of weights."
+    },
+    {
+      "name": "Resistance Band Set",
+      "category": "Fitness",
+      "price": 24.00,
+      "stock": 100,
+      "tags": ["Sale"],
+      "description": "Five latex-free bands in different strengths with handles, ankle straps and a door anchor."
+    },
+    {
+      "name": "Trail Hiking Backpack 30L",
+      "category": "Outdoor",
+      "price": 119.00,
+      "stock": 16,
+      "tags": ["New Arrival"],
+      "description": "Lightweight day pack with a ventilated back panel, hip belt and integrated rain cover."
+    },
+    {
+      "name": "Insulated Water Bottle 1L",
+      "category": "Outdoor",
+      "price": 35.00,
+      "stock": 140,
+      "tags": ["Eco-Friendly", "Bestseller"],
+      "description": "Double-wall stainless steel keeps drinks cold for 24 hours or hot for 12. Leak-proof lid."
+    },
+    {
+      "name": "The Quiet Harbor",
+      "category": "Fiction",
+      "price": 18.00,
+      "stock": 64,
+      "tags": ["Bestseller"],
+      "description": "A warm, slow-burning novel about a lighthouse keeper's daughter who returns home after twenty years. Paperback, 352 pages."
+    },
+    {
+      "name": "Midnight Over Lisbon",
+      "category": "Fiction",
+      "price": 16.00,
+      "stock": 35,
+      "tags": ["New Arrival"],
+      "description": "A fast-paced mystery set over one night in Lisbon's old town. Paperback, 288 pages."
+    },
+    {
+      "name": "The Art of Simple Living",
+      "category": "Non-Fiction",
+      "price": 22.00,
+      "stock": 48,
+      "tags": ["Gift Idea"],
+      "description": "Practical ideas for a calmer home, fewer possessions and more time for what matters. Hardcover, 224 pages."
+    },
+    {
+      "name": "Practical Code: A Beginner's Guide",
+      "category": "Non-Fiction",
+      "price": 34.00,
+      "stock": 2,
+      "tags": [],
+      "description": "Learn programming step by step by building small, real projects. Paperback, 410 pages."
+    }
+  ]
+}
